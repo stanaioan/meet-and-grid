@@ -1,0 +1,14 @@
+// OPTIONAL. Signs the Debug and Release builds with your own "Apple Development" certificate instead of ad hoc.
+//
+// Why you may want it: macOS ties privacy permissions (Calendars, for example) to the app's signature. An ad-hoc signature
+// changes with every build, so macOS can ask again after a rebuild. With a certificate the permission stays.
+//
+// How: copy this file to Local.xcconfig, next to it, and fill in your team ID. A free Apple ID is enough; README.md
+// ("Build with your own Apple ID") explains where to find the team ID.
+// Never commit Local.xcconfig. It is in .gitignore. To go back to ad-hoc signing, delete it.
+
+// Your team ID: 10 letters and digits.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+// Usually no change needed: Xcode finds your certificate from the team above.
+CODE_SIGN_IDENTITY = Apple Development

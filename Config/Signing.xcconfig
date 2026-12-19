@@ -1,0 +1,10 @@
+// Code signing of the app for the Debug and Release configurations. (The UITest configuration is always signed ad hoc.)
+//
+// Default: ad hoc ("Sign to Run Locally"). Needs no Apple ID, no team and no certificate.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+// Optional: your own team and identity. "#include?" does not fail when the file is missing. It must stay the last line,
+// so that Local.xcconfig wins over the defaults above. The file is git-ignored; start from Local.xcconfig.example.
+#include? "../Local.xcconfig"
