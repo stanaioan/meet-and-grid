@@ -64,7 +64,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "1.0",
+        "MARKETING_VERSION": "0.1.0",
         "PRODUCT_BUNDLE_IDENTIFIER[config=Debug]": "com.stana.Joiner",
         "PRODUCT_BUNDLE_IDENTIFIER[config=Release]": "com.stana.Joiner",
         "PRODUCT_BUNDLE_IDENTIFIER[config=UITest]": "com.stana.Joiner.uitest",
