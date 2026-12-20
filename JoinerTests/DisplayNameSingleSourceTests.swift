@@ -3,14 +3,15 @@ import Testing
 @testable import Joiner
 
 /// The app's display name lives in ONE place (`APP_DISPLAY_NAME` build setting -> `AppInfo.displayName`), so the app can be
-/// renamed later. This test scans the app's Swift sources for string literals that contain the name and fails on any that
-/// are not on the short allowlist below (bundle ids and the on-disk data folder name, which must not change with a rename).
+/// renamed. This test scans the app's Swift sources for string literals that contain the name, or the old name "Joiner" that
+/// internal identifiers keep, and fails on any that are not on the short allowlist below.
 struct DisplayNameSingleSourceTests {
-    private static let name = "Joiner"
+    private static let name = "Meet & Grid"
+    private static let internalName = "Joiner"
 
     /// (file name, literal) pairs that legitimately contain the name.
     private static let allowed: [(file: String, literal: String)] = [
-        ("AppInfo.swift", "Joiner"),                                        // the fallback value itself
+        ("AppInfo.swift", "Meet & Grid"),                                   // the fallback value itself
         ("JoinerPaths.swift", "Joiner"),                                    // data folder name: a rename needs a data migration
     ]
 
@@ -20,13 +21,34 @@ struct DisplayNameSingleSourceTests {
         #expect(AppInfo.version != "?" && AppInfo.build != "?")
     }
 
+    /// Everything macOS shows comes from the bundle: menus, permission prompts, notifications, Login Items, the file name.
+    @Test func theBundleShowsTheNameEverywhereMacOSReadsIt() {
+        #expect(AppInfo.displayName == Self.name)
+        let bundle = Bundle.main
+        for key in ["CFBundleDisplayName", "CFBundleName", "CFBundleExecutable"] {
+            #expect(bundle.object(forInfoDictionaryKey: key) as? String == Self.name, "\(key)")
+        }
+        #expect(bundle.bundleURL.lastPathComponent == "\(Self.name).app")
+        for (key, value) in bundle.infoDictionary ?? [:] where key.hasSuffix("UsageDescription") {
+            let text = value as? String ?? ""
+            #expect(text.hasPrefix(Self.name) && !text.contains(Self.internalName), "\(key)")
+        }
+    }
+
+    /// Permissions, preferences and data hang on these: changing one needs a migration, not a rename.
+    @Test func theIdentifiersThatMustNotFollowTheNameAreUnchanged() {
+        #expect(Bundle.main.bundleIdentifier == "com.stana.Joiner")
+        #expect(JoinerPaths.realSupportDirectory.path.hasSuffix("/Library/Application Support/Joiner"))
+        #expect(AppearanceSettings.key == "joiner.appearance" && AppSettings.Key.welcomeCompleted == "joiner.settings.welcomeCompleted")
+    }
+
     @Test func noUserFacingStringHardCodesTheName() throws {
         let sources = try Self.appSwiftFiles()
         #expect(sources.count > 40, "found only \(sources.count) source files: the scan is not looking in the right place")
         var violations: [String] = []
         for file in sources {
             let text = try String(contentsOf: file, encoding: .utf8)
-            for literal in Self.stringLiterals(in: text) where literal.contains(Self.name) {
+            for literal in Self.stringLiterals(in: text) where literal.contains(Self.name) || literal.contains(Self.internalName) {
                 if literal.contains("com.stana.Joiner") { continue }       // bundle identifiers and defaults suites
                 if Self.allowed.contains(where: { $0.file == file.lastPathComponent && $0.literal == literal }) { continue }
                 violations.append("\(file.lastPathComponent): \"\(literal)\"")

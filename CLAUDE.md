@@ -1,8 +1,9 @@
-# Meet & Grid (app name in the code: Joiner)
+# Meet & Grid (internal name in the code: Joiner)
 macOS 14+, Swift 6 / SwiftUI menu bar app (LSUIElement) plus a Dashboard window with a personal meeting calendar.
 
-The public project name is "Meet & Grid". The app, scheme, bundle ids and data folder are still named "Joiner"; do not rename them as
-a side effect of other work (see "Display name and the on-disk data folder"). Private notes belong in `CLAUDE.local.md` (git-ignored).
+Users see "Meet & Grid" everywhere, including the .app file and its executable. Internal identifiers keep the name "Joiner": project,
+scheme, targets, Swift module, bundle ids, defaults keys, log subsystem and data folder. Do not rename those as a side effect of other
+work (see "Display name and the on-disk data folder"). Private notes belong in `CLAUDE.local.md` (git-ignored).
 
 ## Commands
 - Build: xcodebuild -scheme Joiner -destination 'platform=macOS' -derivedDataPath .build/agent build
@@ -50,12 +51,14 @@ a side effect of other work (see "Display name and the on-disk data folder"). Pr
   Tests use `UserDefaults.temporary()`.
 
 ## Display name and the on-disk data folder
-- The user-visible name comes from ONE place: the `APP_DISPLAY_NAME` build setting (Debug/Release "Joiner", UITest "Joiner UITest")
-  -> `CFBundleDisplayName` -> `AppInfo.displayName`. Never hard-code the name in a string literal; `DisplayNameSingleSourceTests`
-  scans the sources and fails on any (allowlist: bundle ids, the data folder name).
+- The user-visible name comes from ONE place: the project-level `APP_DISPLAY_NAME` build setting (Debug/Release "Meet & Grid", UITest
+  "Meet & Grid UITest"). It feeds `CFBundleDisplayName` -> `AppInfo.displayName` (plus its fallback value) and `PRODUCT_NAME`, so also
+  `CFBundleName`, the .app file and the executable; `TEST_HOST` follows it, and `PRODUCT_MODULE_NAME` is pinned to `Joiner`. Never
+  hard-code the new or the old name in a string literal; `DisplayNameSingleSourceTests` scans the sources and fails on any (allowlist:
+  the fallback, bundle ids, the data folder name). Paths to the app contain spaces and "&": quote them in scripts.
 - The on-disk data folder keeps the name "Joiner" (`~/Library/Application Support/Joiner`, see `JoinerPaths`) and does NOT follow the
-  display name. Renaming the app therefore needs a data migration (move the folder, update `JoinerPaths`, keep reading the old
-  location once) in addition to changing `APP_DISPLAY_NAME`. UserDefaults keys and bundle ids are likewise unchanged by a rename.
+  display name. Renaming the folder needs a data migration (move it, update `JoinerPaths`, keep reading the old location once).
+  UserDefaults keys and bundle ids are likewise unchanged; a new bundle id would lose the permissions and the preferences.
 
 ## Settings, welcome, login item, diagnostics
 - Settings and the welcome are AppKit-owned fixed-size windows (`HostedWindowController`, owned by `AppController`), not SwiftUI scenes:
@@ -76,8 +79,9 @@ a side effect of other work (see "Display name and the on-disk data folder"). Pr
 ## Known gaps
 - Not verified: a 12-hour clock, a region whose week starts on Sunday, real larger text, Reduce Motion with the system setting on, a
   second display, sleep/wake during a pre-flight session.
-- Not automated: the menu bar popover and status item, real notifications, the real microphone and camera, the global shortcut, the
-  theme in the countdown panel and pill, the system color panel. The date-picker helper of the UI tests assumes a 24-hour clock.
+- Not automated: the menu bar popover and status item (except the app's name, `AppNameUITests`), real notifications, the real
+  microphone and camera, the global shortcut, the theme in the countdown panel and pill, the system color panel. The date-picker
+  helper of the UI tests assumes a 24-hour clock.
 - Calendar import is tested with simulated calendars only. How real accounts report moved or split series (the "/RID=" id suffix and
   `occurrenceDate`) is handled from documentation. Settings of a series don't carry over when the calendar app splits it.
 - A block whose natural height is below the minimum (very short meetings), at the very end of a day, is drawn minimum-height and
@@ -133,8 +137,8 @@ a side effect of other work (see "Display name and the on-disk data folder"). Pr
   `busy` state; stale completions (epoch mismatch) hand the record to the restorer. Quit uses `applicationShouldTerminate`
   -> `.terminateLater` (4 s limit) so the restore finishes before exit. Tests use `InlineAudioWorker` (deterministic) or
   `asyncWorkers: true` with a blocking fake to prove the main thread stays free.
-- Last-resort CLI, no state file needed: `Joiner --unmute-all`.
-- Emergency path with no UI: `Joiner.app/Contents/MacOS/Joiner --restore-mic` (exit 0 = clean, 1 = something deferred).
+- Last-resort CLI, no state file needed: `"Meet & Grid.app/Contents/MacOS/Meet & Grid" --unmute-all`.
+- Emergency path with no UI: `"Meet & Grid.app/Contents/MacOS/Meet & Grid" --restore-mic` (exit 0 = clean, 1 = something deferred).
 - Live checks MUST use `JOINER_DATA_DIR=/some/scratch/dir` so they never touch the real meetings/state files.
 - Meetings file: writes are atomic, an empty list never replaces a non-empty file except via an explicit delete,
   an unreadable file is copied aside and blocks saving for that session. `meetings.json.bak` keeps the last non-empty version.

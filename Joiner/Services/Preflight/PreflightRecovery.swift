@@ -16,7 +16,7 @@ enum RestoreOutcome: Equatable, Sendable {
 }
 
 /// Restores recorded mutes. Used on launch, by "Restore microphone now", at quit, by signal handlers,
-/// by `Joiner --restore-mic` and by the background restorer. Touches no MainActor state.
+/// by `"Meet & Grid" --restore-mic` and by the background restorer. Touches no MainActor state.
 enum PreflightRecovery {
     /// How long one CoreAudio call may block before we give up on it for now.
     static let callTimeout: TimeInterval = 3

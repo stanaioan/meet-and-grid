@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fails if a Debug-only hook is compiled into a Release build of Joiner: the login-item probe, -UITestMode, -ResetWelcome,
+# Fails if a Debug-only hook is compiled into a Release build of the app: the login-item probe, -UITestMode, -ResetWelcome,
 # the main-thread watchdog or the unit-test host branch (fakes and safety net). Builds only; never launches the app.
 #
 # How it avoids passing by accident:
@@ -30,9 +30,17 @@ MARKERS=(
 EXPECTED="preflight-state.json"     # always in the app: proves the search sees the app's code
 
 DERIVED=.build/agent
-APP="$DERIVED/Build/Products/Release/Joiner.app"
 CONTROL_DERIVED="$DERIVED/release-control"
-CONTROL_APP="$CONTROL_DERIVED/Build/Products/Release/Joiner.app"
+
+# The names of the .app and its executable follow APP_DISPLAY_NAME: ask Xcode instead of repeating them here.
+SETTINGS=$(xcodebuild -scheme Joiner -configuration Release -destination 'generic/platform=macOS' \
+  -derivedDataPath "$DERIVED" -showBuildSettings 2>/dev/null)
+setting() { awk -F ' = ' -v key="$1" '{ k = $1; gsub(/ /, "", k) } k == key && !done { print $2; done = 1 }' <<<"$SETTINGS"; }
+APP_FILE=$(setting FULL_PRODUCT_NAME)           # "<name>.app"
+EXECUTABLE=$(setting EXECUTABLE_PATH)           # "<name>.app/Contents/MacOS/<name>"
+[ -n "$APP_FILE" ] && [ -n "$EXECUTABLE" ] || { echo "Could not read the product name from the build settings."; exit 2; }
+APP="$DERIVED/Build/Products/Release/$APP_FILE"
+CONTROL_APP="$CONTROL_DERIVED/Build/Products/Release/$APP_FILE"
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK" "$CONTROL_APP"' EXIT     # the control app has the debug hooks: do not leave it around
@@ -77,7 +85,7 @@ done
 echo "== Release"
 build "$DERIVED"
 stripped_copy "$APP" "$WORK/release"
-echo "architectures: $(lipo -archs "$APP/Contents/MacOS/Joiner")"
+echo "architectures: $(lipo -archs "$DERIVED/Build/Products/Release/$EXECUTABLE")"
 contains "$WORK/release" "$EXPECTED" || fail "'$EXPECTED' not found: the search is not seeing the app's code"
 for marker in "${MARKERS[@]}"; do
   if contains "$WORK/release" "$marker"; then fail "'$marker' is in the Release build"; else echo "absent: $marker"; fi

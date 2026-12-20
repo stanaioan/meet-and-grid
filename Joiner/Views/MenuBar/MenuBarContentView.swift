@@ -15,6 +15,7 @@ struct MenuBarContentView: View {
                 if let notice = controller.preflight.launchRecoveryNotice {
                     Label(notice, systemImage: "checkmark.shield")
                         .font(.caption).foregroundStyle(.green)
+                        .fixedSize(horizontal: false, vertical: true)          // wraps: too long for one line with the app's name
                 }
                 if controller.notificationPermission.remindersBlocked {
                     Label("Reminders are off: notifications aren't allowed. See Settings…", systemImage: "bell.slash")

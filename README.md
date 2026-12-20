@@ -1,6 +1,6 @@
 # Meet & Grid
 
-> The app currently appears as "Joiner" (app name, scheme, bundle ID and data folder) while it is being renamed.
+> Internal identifiers still use the earlier name "Joiner": the Xcode project and scheme, the bundle ID, the preferences and the data folder.
 
 Meet & Grid is a macOS menu bar app with a personal meeting calendar. It reminds you before meetings, can open the meeting link for
 you after a short countdown, and can mute your microphone for the length of the meeting. Everything stays on your Mac.
@@ -39,7 +39,7 @@ In the repository folder:
 
 ```sh
 xcodebuild -scheme Joiner -configuration Debug -destination 'platform=macOS' -derivedDataPath .build/agent build
-open .build/agent/Build/Products/Debug/Joiner.app
+open ".build/agent/Build/Products/Debug/Meet & Grid.app"
 ```
 
 Or open `Joiner.xcodeproj` in Xcode, select the `Joiner` scheme and press Run. The app has no Dock icon: look for it in the menu bar.
@@ -105,8 +105,8 @@ The app is not sandboxed, so these points rest on the code, which you can read h
 "Restore microphone now" in the menu bar popover or in Settings puts it back. Two commands also work without any window, even if the app is not running:
 
 ```sh
-Joiner.app/Contents/MacOS/Joiner --restore-mic   # back to the recorded state
-Joiner.app/Contents/MacOS/Joiner --unmute-all    # unmute every input device that has a mute switch
+"Meet & Grid.app/Contents/MacOS/Meet & Grid" --restore-mic   # back to the recorded state
+"Meet & Grid.app/Contents/MacOS/Meet & Grid" --unmute-all    # unmute every input device that has a mute switch
 ```
 
 ## Changing the mute shortcut

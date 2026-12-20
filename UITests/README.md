@@ -1,4 +1,4 @@
-# Joiner UI tests (XCUITest)
+# Meet & Grid UI tests (XCUITest)
 
 Automated tests for the meeting editor and the week/day grid. They drive a real app window with synthesized mouse and
 keyboard events, so they have environmental requirements that unit tests do not.
@@ -57,7 +57,7 @@ instance of `com.stana.Joiner.uitest` is already running.
   XCUITest terminates any running instance of the app's bundle id before launching, so a developer's Xcode-run
   `com.stana.Joiner` instance is never touched. The suite refuses to start if a `.uitest` instance is already running.
 - Every test checks that the real `meetings.json` is byte-for-byte unchanged afterwards.
-- Never kill the app by name (`pkill Joiner` also matches your Xcode-run instance); terminate only recorded PIDs.
+- Never kill the app by name (`pkill "Meet & Grid"` also matches your Xcode-run instance); terminate only recorded PIDs.
 
 ## How the tests read and set things
 
@@ -83,5 +83,6 @@ instance of `com.stana.Joiner.uitest` is already running.
 ## Known limits
 
 - The time-setting helper assumes a 24-hour clock and this layout of the picker; a 12-hour locale needs an AM/PM step.
-- Not automated: the menu bar popover/status item, real notifications, the real microphone and camera, global shortcuts,
+- `AppNameUITests` opens the menu bar popover once to check the app's name; it is skipped if the menu bar hides the item. The rest of
+  the popover is not automated, and neither are real notifications, the real microphone and camera, global shortcuts,
   resizing the window by dragging (synthetic drags do not resize it), the system color panel, Reduce Motion.

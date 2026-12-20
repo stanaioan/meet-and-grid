@@ -72,6 +72,6 @@ struct NotificationSettingsSnapshotTests {
 
     @Test func anAlertStyleOfNoneAndADeniedAuthorizationAreCalledOut() {
         #expect(snapshot(alertStyle: "none").summary.contains("alert style is None"))
-        #expect(snapshot(authorization: "denied").summary.contains("denied for Joiner"))
+        #expect(snapshot(authorization: "denied").summary.contains("denied for \(AppInfo.displayName)"))
     }
 }

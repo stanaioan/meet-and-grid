@@ -1,6 +1,6 @@
 import Foundation
 
-/// `Joiner --unmute-all`: for every input device with a settable Mute property, set mute to 0 and report.
+/// `"Meet & Grid" --unmute-all`: for every input device with a settable Mute property, set mute to 0 and report.
 /// Deliberately independent of the state file and of any session: a last-resort tool that only needs CoreAudio.
 /// No UI; every CoreAudio call is bounded by a timeout.
 enum UnmuteAllCommand {

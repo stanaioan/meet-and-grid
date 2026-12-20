@@ -1,6 +1,6 @@
 import Foundation
 
-/// `Joiner --restore-mic`: restore the microphone from preflight-state.json and exit.
+/// `"Meet & Grid" --restore-mic`: restore the microphone from preflight-state.json and exit.
 /// Creates no UI and touches no meeting data; independent of the app's main thread and run loop.
 enum RestoreMicCommand {
     private struct PrintingLogger: PreflightLogging {

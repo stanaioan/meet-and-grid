@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "688EDD6430D0541700E63D73"
-               BuildableName = "Joiner.app"
+               BuildableName = "Meet &amp; Grid.app"
                BlueprintName = "Joiner"
                ReferencedContainer = "container:Joiner.xcodeproj">
             </BuildableReference>
@@ -55,7 +55,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "688EDD6430D0541700E63D73"
-            BuildableName = "Joiner.app"
+            BuildableName = "Meet &amp; Grid.app"
             BlueprintName = "Joiner"
             ReferencedContainer = "container:Joiner.xcodeproj">
          </BuildableReference>

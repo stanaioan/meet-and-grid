@@ -98,10 +98,10 @@ struct DiagnosticsReportTests {
 
     @Test func theReportHasVersionOsAndBothCategories() {
         let report = DiagnosticsReport(
-            appName: "Joiner", version: "1.0", build: "7", osVersion: "Version 14.5 (Build 23F79)", architecture: "arm64",
+            appName: "Meet & Grid", version: "1.0", build: "7", osVersion: "Version 14.5 (Build 23F79)", architecture: "arm64",
             generatedAt: when, linesByCategory: ["preflight": ["p1", "p2"], "reminders": []])
         let text = report.text
-        #expect(text.contains("App: Joiner 1.0 (7)"))
+        #expect(text.contains("App: Meet & Grid 1.0 (7)"))
         #expect(text.contains("macOS: Version 14.5 (Build 23F79) (arm64)"))
         #expect(text.contains("== preflight (last 2 lines) =="))
         #expect(text.contains("== reminders (last 0 lines) =="))
@@ -113,7 +113,7 @@ struct DiagnosticsReportTests {
     @Test func onlyTheLastTwoHundredLinesPerCategoryAreIncluded() {
         let lines = (0..<500).map { "entry-\($0)" }
         let report = DiagnosticsReport(
-            appName: "Joiner", version: "1", build: "1", osVersion: "x", architecture: "arm64", generatedAt: when,
+            appName: "Meet & Grid", version: "1", build: "1", osVersion: "x", architecture: "arm64", generatedAt: when,
             linesByCategory: ["preflight": lines, "reminders": []])
         #expect(report.text.contains("entry-499") && report.text.contains("entry-300"))
         #expect(!report.text.contains("entry-299"))
@@ -122,7 +122,7 @@ struct DiagnosticsReportTests {
 
     @Test func linksAreRemovedEvenIfALogLineForgotTheRule() {
         let report = DiagnosticsReport(
-            appName: "Joiner", version: "1", build: "1", osVersion: "x", architecture: "arm64", generatedAt: when,
+            appName: "Meet & Grid", version: "1", build: "1", osVersion: "x", architecture: "arm64", generatedAt: when,
             linesByCategory: ["preflight": ["opened https://zoom.us/j/123456?pwd=secret for x", "plain http://a.b/c end"], "reminders": []])
         #expect(!report.text.contains("zoom.us") && !report.text.contains("secret") && !report.text.contains("a.b/c"))
         #expect(report.text.contains("[link removed]"))

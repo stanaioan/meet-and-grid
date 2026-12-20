@@ -2,7 +2,7 @@
 import Foundation
 
 /// Live check for the REAL login item and notification status, run from a copy of the UITest build:
-///   "Joiner UITest.app/Contents/MacOS/Joiner" --probe-login-item
+///   "Meet & Grid UITest.app/Contents/MacOS/Meet & Grid UITest" --probe-login-item
 /// It refuses to run under any bundle identity except `com.stana.Joiner.uitest`, so it can never touch the real app's login item.
 /// It registers, reads the status, and ALWAYS unregisters again in the same run. The notification permission is only READ here:
 /// the system prompt is never shown. Exit code 0 means the login item ended up not registered.
