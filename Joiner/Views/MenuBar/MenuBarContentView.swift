@@ -13,13 +13,11 @@ struct MenuBarContentView: View {
             let now = viewModel.clock.now
             VStack(alignment: .leading, spacing: 12) {
                 if let notice = controller.preflight.launchRecoveryNotice {
-                    Label(notice, systemImage: "checkmark.shield")
-                        .font(.caption).foregroundStyle(.green)
-                        .fixedSize(horizontal: false, vertical: true)          // wraps: too long for one line with the app's name
+                    PopoverNotice(text: notice, systemImage: "checkmark.shield", color: .green)
                 }
                 if controller.notificationPermission.remindersBlocked {
-                    Label("Reminders are off: notifications aren't allowed. See Settings…", systemImage: "bell.slash")
-                        .font(.caption).foregroundStyle(.orange)
+                    PopoverNotice(text: "Reminders are off: notifications aren't allowed. See Settings…", systemImage: "bell.slash",
+                                  color: .orange)
                         .accessibilityIdentifier("popover.remindersOff")
                 }
                 MeetingListsView(viewModel: viewModel, now: now) { controller.join($0, $1) }
