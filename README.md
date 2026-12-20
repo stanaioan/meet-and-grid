@@ -5,7 +5,7 @@
 Meet & Grid is a macOS menu bar app with a personal meeting calendar. It reminds you before meetings, can open the meeting link for
 you after a short countdown, and can mute your microphone for the length of the meeting. Everything stays on your Mac.
 
-**Status: work in progress, built in public.** Expect rough edges and changes. There is no download yet; you build it yourself.
+**Status: work in progress, built in public.** Expect rough edges and changes. You can [download it](#install) or [build it yourself](#build).
 
 _Screenshots: coming soon._
 
@@ -26,12 +26,29 @@ _Screenshots: coming soon._
 - **Appearance.** System, light or dark theme, and five colors you can change per theme. Text on your colors stays readable.
 - **Settings.** Launch at login (off by default), notifications, calendars, auto-join timing and diagnostics you can preview before copying.
 
+## Install
+
+You need macOS 14 or later, on Apple silicon or Intel.
+
+1. Download the `.dmg` file of the newest version from the [Releases page](https://github.com/stanaioan/meet-and-grid/releases).
+2. Open it and drag **Meet & Grid** onto **Applications**.
+3. Open the app from Applications. macOS blocks it the first time, because it is **not notarized**: Apple has not checked it. Close the message.
+4. Open **System Settings > Privacy & Security**, scroll down to the message about Meet & Grid and click **Open Anyway**. Confirm, with
+   your password or Touch ID if macOS asks. The button is there for about an hour after you tried to open the app.
+
+You do this once per version. The app has no Dock icon: look for it in the menu bar.
+
+Only do this if you trust the source. Each release lists the SHA-256 checksum of its file; compare it with the output of
+`shasum -a 256` followed by the file's path. You can also read the code and build the app yourself.
+
+The app is signed without an Apple Developer certificate, so macOS may ask for permissions (Calendars, for example) again after an update.
+
 ## Build
 
 You need a Mac with macOS 14 or later that can run Xcode 27. The project was built and tested with Xcode 27.2. Its project file uses the
 newer `project.xcproj` format, which older Xcode versions may not open. There are no packages to install.
 
-The builds are **not notarized** and are meant for the Mac you build them on.
+Builds you make yourself are **not notarized** either and are meant for the Mac you build them on.
 
 ### Without an Apple ID (ad-hoc signing, the default)
 
@@ -102,11 +119,11 @@ The app is not sandboxed, so these points rest on the code, which you can read h
 
 ## If the microphone stays muted
 
-"Restore microphone now" in the menu bar popover or in Settings puts it back. Two commands also work without any window, even if the app is not running:
+"Restore microphone now" in the menu bar popover or in Settings puts it back. Two commands also work without any window, even if the app is not running (change the path if the app is somewhere else):
 
 ```sh
-"Meet & Grid.app/Contents/MacOS/Meet & Grid" --restore-mic   # back to the recorded state
-"Meet & Grid.app/Contents/MacOS/Meet & Grid" --unmute-all    # unmute every input device that has a mute switch
+"/Applications/Meet & Grid.app/Contents/MacOS/Meet & Grid" --restore-mic   # back to the recorded state
+"/Applications/Meet & Grid.app/Contents/MacOS/Meet & Grid" --unmute-all    # unmute every input device that has a mute switch
 ```
 
 ## Changing the mute shortcut
@@ -132,8 +149,6 @@ Design rules and more detail for contributors are in [CLAUDE.md](CLAUDE.md).
 ## License
 
 [MIT](LICENSE)
-
-Built with Claude Code.
 
 This project is not affiliated with, endorsed by or sponsored by Google, Zoom, Microsoft or Cisco. Their product names are used only to
 say which meeting links the app recognizes.
